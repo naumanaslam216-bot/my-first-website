@@ -1,1 +1,148 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS All Topics Practice</title>
+<style>
+  /* 10. CSS VARIABLES */
+  :root{
+    --main-color: #2563eb;
+    --second-color: #f97316;
+    --bg: #f1f5f9;
+  }
+
+  /* 13. MOBILE-FIRST (pehle mobile design) */
+  *{ box-sizing: border-box; }
+  body{ font-family: Arial; margin:0; padding:15px; background: var(--bg); }
+  h1{ text-align:center; color: var(--main-color); }
+  section{ background:white; padding:15px; margin:20px 0; border-radius:10px; }
+  h2{ color: var(--main-color); }
+
+  /* 1. SELECTORS */
+  p{ color:#333; }              /* Tag Selector */
+  .my-class{ color:green; font-weight:bold; }  /* Class Selector */
+  #my-id{ color:red; font-weight:bold; }       /* ID Selector */
+
+  /* 2. BOX MODEL + 3. MARGIN/PADDING */
+  .box-model{
+    width:200px;
+    padding:20px;               /* andar space */
+    border:5px solid var(--main-color);
+    margin:20px;                /* bahar space */
+    background:lightblue;
+    text-align:center;
+  }
+
+  /* 4. DISPLAY */
+  .inline{ display:inline; background:yellow; padding:5px; }
+  .block{ display:block; background:lightgreen; padding:5px; margin-top:10px; }
+  .inline-block{ display:inline-block; width:100px; background:pink; padding:10px; margin-top:10px; }
+
+  /* 5. POSITIONING */
+  .parent{ position:relative; height:120px; background:#e2e8f0; }
+  .absolute{ position:absolute; top:10px; right:10px; background:var(--second-color); color:white; padding:8px; }
+  .relative{ position:relative; left:20px; top:10px; background:purple; color:white; padding:8px; width:120px; }
+
+  /* 6. FLEXBOX */
+  .flex{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .flex div{ flex:1; background:var(--main-color); color:white; padding:20px; text-align:center; }
+
+  /* 7. GRID */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid div{ background:var(--second-color); color:white; padding:20px; text-align:center; }
+
+  /* 11. TRANSITIONS */
+  .btn{
+    background:var(--main-color); color:white; border:none;
+    padding:12px 25px; cursor:pointer;
+    transition: all 0.5s ease;
+  }
+  .btn:hover{ background:green; transform:scale(1.1); }
+
+  /* 12. ANIMATIONS */
+  .animate-box{
+    width:70px; height:70px; background:purple;
+    animation: move 2s infinite alternate;
+  }
+  @keyframes move{
+    from{ transform:translateX(0); background:purple; }
+    to{ transform:translateX(200px); background:red; border-radius:50%; }
+  }
+
+  /* 8. MEDIA QUERIES + 9. RESPONSIVE DESIGN */
+  /* Screen bari hogi to design change hoga */
+  @media (min-width:768px){
+    body{ padding:40px; }
+    .grid{ grid-template-columns:1fr 1fr 1fr 1fr; }
+    h1{ font-size:45px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>CSS All Topics</h1>
+
+<section>
+  <h2>1. Selectors</h2>
+  <p>Tag Selector (p)</p>
+  <p class="my-class">Class Selector (.my-class)</p>
+  <p id="my-id">ID Selector (#my-id)</p>
+</section>
+
+<section>
+  <h2>2. Box Model & 3. Margin/Padding</h2>
+  <div class="box-model">Content<br>Padding + Border + Margin</div>
+</section>
+
+<section>
+  <h2>4. Display</h2>
+  <span class="inline">Inline</span>
+  <span class="inline">Inline</span>
+  <div class="block">Block (Full Width)</div>
+  <div class="inline-block">Inline-Block</div>
+  <div class="inline-block">Inline-Block</div>
+</section>
+
+<section>
+  <h2>5. Positioning</h2>
+  <div class="parent">
+    Parent (Relative)
+    <div class="absolute">Absolute</div>
+    <div class="relative">Relative</div>
+  </div>
+</section>
+
+<section>
+  <h2>6. Flexbox</h2>
+  <div class="flex"><div>1</div><div>2</div><div>3</div></div>
+</section>
+
+<section>
+  <h2>7. Grid</h2>
+  <div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div></div>
+</section>
+
+<section>
+  <h2>8. Media Queries, 9. Responsive, 13. Mobile-First</h2>
+  <p>Browser ko chota bara karo. Mobile par Grid 2 column, Laptop par 4 column ho jayega.</p>
+</section>
+
+<section>
+  <h2>10. CSS Variables</h2>
+  <p>Upar :root me --main-color: blue hai. Wahi color har jagah use ho raha hai.</p>
+</section>
+
+<section>
+  <h2>11. Transitions</h2>
+  <button class="btn">Hover Me</button>
+</section>
+
+<section>
+  <h2>12. Animations</h2>
+  <div class="animate-box"></div>
+</section>
+
+</body>
+</html>
